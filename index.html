@@ -57,8 +57,8 @@ h1,h2{font-family:var(--serif);font-weight:700;color:var(--bean)}
 /* ---- 첫 화면: 햇살 드는 벽 ---- */
 .wall{position:relative;overflow:hidden}
 .light{position:absolute;inset:0;width:100%;height:100%;fill:var(--sun)}
-.room{position:relative;min-height:404px;padding-top:22px;padding-bottom:150px}
-.intro{width:calc(100% - 140px)}
+.room{position:relative;min-height:300px;padding-top:22px;padding-bottom:30px}
+.intro{width:calc(100% - 172px)}
 h1{font-size:2.5rem;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
 .what{margin-top:8px;line-height:1.6}
 .status{margin-top:16px}
@@ -72,8 +72,8 @@ h1{font-size:2.5rem;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
 }
 .status.open strong::before{background:var(--leaf);border-color:var(--leaf)}
 .status span{display:block;line-height:1.55}
-.window{position:absolute;top:0;right:14px;width:128px}
-.still{position:absolute;right:50%;bottom:0;width:340px;margin-right:-170px}
+.hero-photo{position:absolute;top:0;bottom:0;right:var(--gutter);width:150px;margin:0}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:56% 50%;border-radius:0 0 8px 8px}
 
 /* ---- 첫 화면: 탁자 ---- */
 .table{background:var(--bean);color:var(--sage);border-top:6px solid #7B5542}
@@ -142,7 +142,8 @@ section{scroll-margin-top:84px}
 .story .wrap{position:relative;padding-top:44px;padding-bottom:48px;display:grid;gap:24px}
 .story h2{font-size:1.75rem;line-height:1.5}
 .story p+p{margin-top:10px}
-.story svg{width:200px;height:auto;margin-top:20px}
+.story img{display:block;width:100%;height:auto;max-width:420px;aspect-ratio:3/2;object-fit:cover;object-position:50% 55%;border-radius:8px;margin-top:20px}
+.seat-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 80%;border-radius:8px;margin-bottom:16px}
 footer{padding:24px 0 28px}
 
 /* ---- 햇살이 한 번 천천히 들어온다 ---- */
@@ -154,9 +155,8 @@ footer{padding:24px 0 28px}
 /* ---- 넓은 화면 ---- */
 @media (min-width:600px) and (max-width:999px){
   .intro{width:56%}
-  .window{width:200px;right:40px}
-  .still{width:400px;right:40px;margin-right:0}
-  .room{min-height:440px}
+  .hero-photo{width:240px;right:40px}
+  .room{min-height:380px}
 }
 @media (min-width:1000px){
   :root{--gutter:40px}
@@ -169,7 +169,7 @@ footer{padding:24px 0 28px}
   .actions{position:static;display:flex;padding:0;border:0;background:none}
   .btn{min-height:44px}
 
-  .room{min-height:468px;padding-top:60px;padding-bottom:40px}
+  .room{min-height:480px;padding-top:60px;padding-bottom:40px}
   .intro{width:46%}
   h1{font-size:5.25rem;line-height:1.1}
   .what{margin-top:18px;font-size:1.125rem}
@@ -177,8 +177,7 @@ footer{padding:24px 0 28px}
   .status strong{font-size:2rem;gap:14px}
   .status strong::before{width:17px;height:17px}
   .status span{font-size:1.125rem;margin-top:4px}
-  .window{width:318px;right:56px}
-  .still{width:520px;right:150px;margin-right:0}
+  .hero-photo{width:420px}
 
   .table .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:26px;padding-bottom:30px}
   .table h2{font-size:2rem}
@@ -232,72 +231,7 @@ footer{padding:24px 0 28px}
         </p>
       </div>
 
-      <svg class="window" viewBox="0 0 320 420" role="img" aria-label="햇살이 드는 창문과 창가의 화분">
-        <rect x="12" y="-10" width="296" height="390" fill="#5C3D2E"/>
-        <g fill="#FCF7DF">
-          <rect x="28" y="-10" width="125" height="172"/><rect x="167" y="-10" width="125" height="172"/>
-          <rect x="28" y="176" width="125" height="190"/><rect x="167" y="176" width="125" height="190"/>
-        </g>
-        <!-- 창밖 골목 지붕 -->
-        <g fill="#DCE2C9">
-          <path d="M28 366V286l44-30 44 30v80z"/><path d="M116 366v-50h37v50z"/>
-          <path d="M167 366v-98h52v98z"/><path d="M219 366v-64l36-24 37 24v64z"/>
-        </g>
-        <g fill="#FCF7DF"><path d="M62 300h20v24H62zM182 286h20v22h-20z"/></g>
-        <path d="M28 120L104-10h30L28 172zM167 130L249-10h24L167 168z" fill="#fff" opacity=".6"/>
-        <rect x="0" y="378" width="320" height="16" fill="#7B5542"/><rect x="0" y="392" width="320" height="6" fill="#4A3024"/>
-        <!-- 화분 -->
-        <g transform="translate(246 318)">
-          <g fill="#58734A">
-            <path d="M0 0C-20-24-17-66 0-92 17-66 20-24 0 0z" transform="rotate(-52) scale(.9)"/>
-            <path d="M0 0C-20-24-17-66 0-92 17-66 20-24 0 0z" transform="rotate(46) scale(.86)"/>
-            <path d="M0 0C-20-24-17-66 0-92 17-66 20-24 0 0z" transform="rotate(8) scale(1.28)"/>
-          </g>
-          <g fill="#6E8B5B">
-            <path d="M0 0C-20-24-17-66 0-92 17-66 20-24 0 0z" transform="rotate(-24) scale(1.180)"/>
-            <path d="M0 0C-20-24-17-66 0-92 17-66 20-24 0 0z" transform="rotate(28) scale(1.050)"/>
-            <path d="M0 0C-20-24-17-66 0-92 17-66 20-24 0 0z" transform="rotate(-80) scale(.62)"/>
-          </g>
-          <g stroke="#E9EDE1" stroke-width="2" stroke-linecap="round" opacity=".7">
-            <path d="M0-14V-92" transform="rotate(-24)"/><path d="M0-14V-82" transform="rotate(28)"/>
-          </g>
-          <path d="M-34-4h68l-8 64h-52z" fill="#A06A4B"/><path d="M-38-10h76v16h-76z" fill="#B57C5A"/>
-        </g>
-      </svg>
-
-      <svg class="still" viewBox="0 0 520 230" role="img" aria-label="탁자 위의 드립 주전자, 드리퍼, 커피잔과 원두">
-        <!-- 드립 주전자 -->
-        <g fill="none" stroke="#2A1F1A" stroke-linecap="round">
-          <path d="M66 122C4 104 2 206 52 194" stroke-width="11"/>
-          <path d="M160 204C222 200 196 96 238 82 256 76 270 82 275 94" stroke-width="10"/>
-        </g>
-        <path d="M50 230C44 182 56 120 74 104H146C164 120 176 182 170 230z" fill="#6E8B5B"/>
-        <path d="M146 104C164 120 176 182 170 230H140C150 182 146 130 128 104z" fill="#58734A"/>
-        <path d="M76 128C66 152 62 182 64 208" fill="none" stroke="#E9EDE1" stroke-width="6" stroke-linecap="round" opacity=".75"/>
-        <path d="M76 105C80 86 140 86 144 105z" fill="#2A1F1A"/><circle cx="110" cy="84" r="8" fill="#2A1F1A"/>
-        <!-- 물줄기 -->
-        <path d="M276 98V126" stroke="#FCF7DF" stroke-width="4" stroke-linecap="round"/>
-        <!-- 드리퍼와 서버 -->
-        <path d="M252 124l10-14h68l10 14z" fill="#FCF7DF" stroke="#C9B79A" stroke-width="2"/>
-        <path d="M274 168H318L338 216C341 225 336 230 328 230H264C256 230 251 225 254 216z" fill="#F4F1DE" stroke="#5C3D2E" stroke-width="3"/>
-        <path d="M263 200H329L335.500 217C338 224 334 227.500 327 227.500H265C258 227.500 254 224 256.500 217z" fill="#5C3D2E"/>
-        <path d="M342 130C366 130 362 156 332 152" fill="none" stroke="#B57C5A" stroke-width="8"/>
-        <path d="M246 122H346L314 162H278z" fill="#B57C5A"/><path d="M346 122L314 162H298L322 122z" fill="#A06A4B"/>
-        <rect x="262" y="160" width="68" height="9" rx="3" fill="#A06A4B"/>
-        <path d="M296 170V198" stroke="#5C3D2E" stroke-width="3"/>
-        <!-- 커피잔 -->
-        <path d="M474 184C500 180 498 212 462 211" fill="none" stroke="#FCF7DF" stroke-width="8"/>
-        <path d="M398 174H478C478 206 466 226 448 226H428C410 226 398 206 398 174z" fill="#FCF7DF"/>
-        <path d="M478 174C478 206 466 226 448 226H438C454 218 462 198 462 174z" fill="#E2DEC4"/>
-        <ellipse cx="438" cy="174" rx="40" ry="7" fill="#E2DEC4"/><ellipse cx="438" cy="175" rx="34" ry="5" fill="#5C3D2E"/>
-        <path d="M380 224H496C492 231 384 231 380 224z" fill="#D3CDAE"/>
-        <g fill="none" stroke="#5C3D2E" stroke-width="3" stroke-linecap="round" opacity=".45">
-          <path d="M428 158C418 144 438 136 428 120"/><path d="M448 154C438 140 458 130 448 112"/>
-        </g>
-        <!-- 원두 -->
-        <g fill="#5C3D2E"><ellipse cx="192" cy="223" rx="11" ry="7"/><ellipse cx="216" cy="224" rx="10" ry="6.500" transform="rotate(-14 216 224)"/><ellipse cx="204" cy="212" rx="10.500" ry="7" transform="rotate(16 204 212)"/><ellipse cx="362" cy="223" rx="10" ry="6.500" transform="rotate(10 362 223)"/></g>
-        <g fill="none" stroke="#D9BFA5" stroke-width="1.800" stroke-linecap="round"><path d="M183 223q5-4 9 0t9 0"/><path d="M208 226q4-5 8-2t8-2"/><path d="M196 210q4-3 8 2t8 2"/><path d="M354 222q4-3 8 1t8 1"/></g>
-      </svg>
+      <figure class="hero-photo"><img src="images/coffee.jpg" width="3648" height="5472" alt="손에 든 주전자로 하얀 드리퍼에 물을 붓고, 아래 유리 서버로 커피가 내려오는 핸드드립 모습"></figure>
     </div>
   </div>
 
@@ -329,6 +263,7 @@ footer{padding:24px 0 28px}
 
     <section id="seats">
       <h2>좌석</h2>
+      <img class="seat-photo" src="images/room.jpg" width="4160" height="6240" loading="lazy" alt="초록 큰 화분과 둥근 원목 테이블, 나무 의자가 놓인 카페 안 모습">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="chair" viewBox="0 0 44 56"><path d="M12 22h20v14H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 38h28M12 39l-3 15M32 39l3 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
         <symbol id="chair-plug" viewBox="0 0 44 56"><path d="M12 22h20v14H12z" fill="#6E8B5B" stroke="#5C3D2E" stroke-width="3" stroke-linejoin="round"/><path d="M8 38h28M12 39l-3 15M32 39l3 15" fill="none" stroke="#5C3D2E" stroke-width="3" stroke-linecap="round"/><path d="M18 1v5M26 1v5" stroke="#5C3D2E" stroke-width="3" stroke-linecap="round"/><path d="M14 6h16v3a8 8 0 0 1-16 0z" fill="#5C3D2E"/></symbol>
@@ -367,10 +302,7 @@ footer{padding:24px 0 28px}
       <div class="text">
         <p>그 주에 쓸 원두를 사장님이 직접 볶아요.</p>
         <p>커피는 모두 핸드드립으로, 사장님 혼자 한 잔씩 내립니다.</p>
-        <svg viewBox="0 0 240 60" role="img" aria-label="볶은 원두">
-          <g fill="#5C3D2E"><ellipse cx="30" cy="36" rx="24" ry="16" transform="rotate(-18 30 36)"/><ellipse cx="88" cy="30" rx="24" ry="16" transform="rotate(24 88 30)"/><ellipse cx="148" cy="34" rx="24" ry="16" transform="rotate(-8 148 34)"/><ellipse cx="207" cy="30" rx="24" ry="16" transform="rotate(-38 207 30)"/></g>
-          <g fill="none" stroke="#D5DCC6" stroke-width="3" stroke-linecap="round"><path d="M10 36q10-8 20 0t20 0" transform="rotate(-18 30 36)"/><path d="M68 30q10-8 20 0t20 0" transform="rotate(24 88 30)"/><path d="M128 34q10-8 20 0t20 0" transform="rotate(-8 148 34)"/><path d="M187 30q10-8 20 0t20 0" transform="rotate(-38 207 30)"/></g>
-        </svg>
+        <img src="images/beans.jpg" width="4000" height="5328" loading="lazy" alt="어두운 바닥 위에 흩어져 있는 볶은 원두">
       </div>
     </div>
   </section>
