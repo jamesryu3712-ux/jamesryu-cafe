@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>느린 오후 · 연남동 골목 2층 카페</title>
+<meta name="description" content="연남동 골목 2층, 14석짜리 작은 카페 느린 오후. 사장님이 매주 직접 볶는 핸드드립 싱글오리진 원두.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eeee;        /* 오후 햇빛이 가라앉은 회청색 */
+  --card:#fbfcfc;
+  --ink:#16252b;       /* 짙은 청록 먹색 */
+  --sub:#4a5b61;
+  --line:#b7c3c6;
+  --accent:#b8441f;    /* 로스팅 직후 원두의 붉은 갈색 */
+  --deep:#1f3a42;
+  --photo:#c9d5d6;
+  --bar-h:80px;
+  --head-h:60px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);
+  overflow-x:hidden;
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
+}
+h1,h2,h3,.logo{font-family:"Gowun Batang","Batang",serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{padding:0 20px;max-width:640px;margin:0 auto}
+
+/* 상단 바 */
+header{
+  position:sticky;top:0;z-index:20;height:var(--head-h);
+  background:var(--bg);border-bottom:1px solid var(--ink);
+}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{font-size:22px;letter-spacing:.02em}
+header .logo{display:inline-flex;align-items:center;min-height:48px}
+.menu-btn{
+  width:48px;height:48px;border:1px solid var(--ink);background:var(--card);
+  display:grid;place-items:center;cursor:pointer;color:var(--ink);
+}
+.menu-btn svg{width:24px;height:24px}
+.drawer{
+  position:fixed;left:0;right:0;top:var(--head-h);z-index:19;
+  background:var(--deep);color:#fff;border-bottom:1px solid var(--ink);
+  display:none;
+}
+.drawer.open{display:block}
+.drawer a{display:flex;align-items:center;min-height:52px;padding:0 20px;border-top:1px solid rgba(255,255,255,.2);font-size:18px}
+.drawer a:first-child{border-top:0}
+
+/* 첫 화면 */
+.first{
+  min-height:calc(100svh - var(--head-h) - var(--bar-h));
+  display:flex;flex-direction:column;
+  padding-top:16px;
+}
+.status{
+  border:2px solid var(--ink);background:var(--card);
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--accent);flex:none}
+.status.closed .dot{background:var(--sub)}
+.status b{display:block;font-size:20px;line-height:1.3}
+.status span{color:var(--sub)}
+.box{border:1px solid var(--line);background:var(--card);padding:16px;margin-top:14px}
+.label{font-weight:500;color:var(--sub);margin-bottom:10px}
+.bean-today{display:flex;gap:14px;align-items:flex-start}
+.photo{
+  background:var(--photo);color:var(--sub);display:grid;place-items:center;text-align:center;
+  border:1px solid var(--line);
+}
+.bean-today .photo{width:96px;height:112px;flex:none;
+  background:linear-gradient(160deg,#3a2a22,#7a3a20 70%,#b8441f);color:#f4e9e2;border:0}
+.bean-today h2{font-size:21px;line-height:1.35;margin-bottom:4px}
+.bean-today p{color:var(--sub);line-height:1.5;margin-top:4px}
+.seat-now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.seat-now strong{font-family:"Gowun Batang",serif;font-size:36px;line-height:1.2}
+.mini-map{margin:12px 0}
+.mini-map svg{display:block;width:100%;height:auto}
+.hint{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--sub);margin-top:auto;padding:18px 0 8px}
+
+/* 고정 버튼 */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--bg);border-top:2px solid var(--ink);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.bar .in{display:flex;gap:12px;max-width:640px;margin:0 auto}
+.btn{
+  flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:18px;border:2px solid var(--ink);
+}
+.btn.line{background:var(--card);color:var(--ink)}
+.btn.fill{background:var(--deep);color:#fff}
+.btn:active{transform:translateY(1px)}
+
+/* 구역 */
+section{padding:44px 0;border-top:1px solid var(--line)}
+section.dash{border-top:2px dashed var(--ink)}
+h2.title{font-size:26px;margin-bottom:18px;line-height:1.35}
+.big-photo{height:200px;font-size:16px}
+.big-photo.space{background:linear-gradient(180deg,#9fb4b6 0%,#c9d5d6 55%,#dde4e3 100%)}
+.lead{margin-top:16px}
+.lead + .lead{margin-top:8px}
+.story{margin-top:8px;color:var(--sub)}
+
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;min-height:48px;border-bottom:1px dashed var(--ink);align-items:center}
+.rows li b{font-weight:500;white-space:nowrap}
+.rows li span:first-child{min-width:0}
+.rows em{display:block;font-style:normal;color:var(--sub);line-height:1.4}
+.sub-h{font-weight:700;margin:26px 0 4px}
+.sub-h:first-of-type{margin-top:0}
+
+.beans{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:12px -20px 0;padding:0 20px 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.bean{
+  flex:none;width:214px;scroll-snap-align:start;scroll-margin-left:20px;
+  border:1px solid var(--ink);background:var(--card);padding:12px;
+}
+.bean .photo{height:92px;margin-bottom:10px;color:#f4e9e2;border:0}
+.bean:nth-child(1) .photo{background:linear-gradient(160deg,#2c211c,#7a3a20)}
+.bean:nth-child(2) .photo{background:linear-gradient(160deg,#35261f,#8c4a2a)}
+.bean:nth-child(3) .photo{background:linear-gradient(160deg,#26302f,#5b4a3a)}
+.bean h3{font-size:18px;line-height:1.35}
+.bean p{color:var(--sub);line-height:1.5;margin-top:4px}
+.bean .price{display:block;margin-top:8px;font-weight:700}
+
+.more{
+  display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:18px;
+  border:2px dashed var(--ink);font-weight:700;font-size:18px;background:transparent;width:100%;
+  color:var(--ink);font-family:inherit;
+}
+.seatmap{background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:8px}
+.seatmap svg{display:block;width:100%;height:auto}
+.note{margin-top:14px;color:var(--sub)}
+.map{height:200px;margin-bottom:6px;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 39px,rgba(22,37,43,.12) 39px 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(22,37,43,.12) 39px 40px),
+    #cfdad9;
+}
+.info{margin-top:6px}
+.info li{padding:10px 0;border-bottom:1px dashed var(--ink);min-height:48px;display:flex;align-items:center}
+
+footer{background:var(--deep);color:#e4ecec;padding:28px 0 32px}
+footer .logo{font-size:20px;margin-bottom:8px}
+footer a{display:inline-flex;align-items:center;min-height:48px;min-width:48px;margin-right:14px;text-decoration:underline;text-underline-offset:4px}
+footer p{color:#bccaca}
+
+.head-cta{display:none}
+.seats-grid{display:block}
+
+@media(min-width:700px){
+  .wrap{padding:0 32px}
+  .beans{margin:12px 0 0;padding:0 0 8px}
+}
+
+/* 넓은 화면 */
+@media(min-width:1000px){
+  :root{--head-h:72px}
+  body{padding-bottom:0}
+  .wrap{max-width:1120px;padding:0 40px}
+  .bar,.menu-btn,.hint,.swipe{display:none}
+  header .wrap{gap:32px}
+  .drawer{
+    position:static;display:flex;flex:1;gap:4px;background:none;color:var(--ink);border:0;
+  }
+  .drawer a{border:0;min-height:48px;padding:0 14px;font-size:17px}
+  .drawer a:hover{text-decoration:underline;text-underline-offset:6px}
+  .head-cta{display:flex;gap:10px}
+  .head-cta .btn{flex:none;min-height:48px;padding:0 22px;font-size:16px}
+
+  .first{
+    min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px;
+    padding-top:28px;padding-bottom:48px;align-items:stretch;
+  }
+  .first .status{grid-column:1 / -1}
+  .first .box{margin-top:0}
+  .bean-today .photo{width:128px;height:150px}
+  .bean-today h2{font-size:24px}
+
+  section{padding:64px 0}
+  h2.title{font-size:30px}
+  .lead,.note,.story{max-width:34em}
+  #about .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
+  #about .title{grid-column:1 / -1}
+  #about .text{padding-top:0}
+  #about .lead:first-child{margin-top:0}
+  .big-photo{height:300px}
+  #menu .rows{max-width:560px}
+  .beans{overflow:visible;gap:20px;margin-top:12px}
+  .bean{flex:1;width:auto;padding:16px}
+  .bean .photo{height:130px}
+  .more{max-width:360px}
+  .seats-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .seats-grid .seatmap{margin-bottom:0}
+  #hours .rows,#hours .note{max-width:560px}
+  #visit .wrap{display:grid;grid-template-columns:1.2fr 1fr;column-gap:48px;align-items:start}
+  #visit .title{grid-column:1 / -1}
+  #visit .map{height:300px;margin-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">느린 오후</a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="drawer" id="drawer" aria-label="구역 이동">
+      <a href="#about">소개</a>
+      <a href="#menu">메뉴와 원두</a>
+      <a href="#seats">좌석 안내</a>
+      <a href="#hours">영업시간</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn line" href="tel:0200000000">전화하기</a>
+      <a class="btn fill" href="#visit">길찾기</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap first">
+    <div class="status" id="status">
+      <span class="dot"></span>
+      <div><b id="statusMain">지금 영업 중</b><span id="statusSub">오후 9시에 문을 닫아요</span></div>
+    </div>
+
+    <div class="box">
+      <p class="label">오늘의 원두</p>
+      <div class="bean-today">
+        <div class="photo" role="img" aria-label="원두 사진 자리">원두<br>사진</div>
+        <div>
+          <h2>에티오피아 구지 우라가</h2>
+          <p>에티오피아 · 이번 주 약배전</p>
+          <p>복숭아 향, 끝맛은 홍차처럼 깔끔해요</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <p class="label">콘센트 좌석</p>
+      <div class="seat-now"><strong>2석</strong><span>지금 비어 있어요</span></div>
+      <div class="mini-map" role="img" aria-label="전체 14석 중 콘센트 좌석 4석, 그중 2석이 비어 있는 간단 배치도">
+        <svg viewBox="0 0 340 70" aria-hidden="true">
+          <rect x="1" y="1" width="338" height="68" fill="#e9eeee" stroke="#16252b" stroke-width="1.5"/>
+          <!-- 콘센트 좌석 4 (창가) -->
+          <rect x="14" y="12" width="26" height="26" fill="#16252b"/>
+          <rect x="48" y="12" width="26" height="26" fill="#16252b"/>
+          <rect x="82" y="12" width="26" height="26" fill="#fbfcfc" stroke="#b8441f" stroke-width="3"/>
+          <rect x="116" y="12" width="26" height="26" fill="#fbfcfc" stroke="#b8441f" stroke-width="3"/>
+          <!-- 큰 테이블 -->
+          <rect x="170" y="14" width="150" height="22" fill="#c9d5d6" stroke="#16252b"/>
+          <g fill="#fbfcfc" stroke="#16252b"><circle cx="186" cy="52" r="7"/><circle cx="216" cy="52" r="7"/><circle cx="246" cy="52" r="7"/><circle cx="276" cy="52" r="7"/><circle cx="306" cy="52" r="7"/></g>
+          <path d="M14 56h128" stroke="#16252b" stroke-width="3" stroke-dasharray="2 7"/>
+        </svg>
+      </div>
+      <p>와이파이 · 콘센트 · 노트북은 큰 테이블이나 창가 줄에서 써 주세요</p>
+    </div>
+
+    <a class="hint" href="#about">↓ 아래로 더 보기</a>
+  </div>
+
+  <section id="about" class="dash">
+    <div class="wrap">
+      <h2 class="title">소개</h2>
+      <div class="photo big-photo space" role="img" aria-label="공간 사진 자리">공간 사진</div>
+      <div class="text"><p class="lead">연남동 골목 2층, 14석뿐인 작은 카페예요. 계단을 올라오면 조용히 오래 머물며 작업하기 좋은 오후가 기다려요.</p>
+      <p class="lead story">사장님이 매주 직접 원두를 볶아요. 혼자 오는 손님이 편하게 앉도록 자리를 비워 둡니다.</p></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2 class="title">메뉴와 원두</h2>
+      <p class="sub-h">메뉴</p>
+      <ul class="rows">
+        <li><span>핸드드립 커피</span><b>6,500원</b></li>
+        <li><span>아이스 아메리카노</span><b>4,500원</b></li>
+        <li><span>수제 쿠키 · 구움 과자</span><b>3,500원</b></li>
+      </ul>
+
+      <p class="sub-h">원두<span class="swipe"> (옆으로 넘겨 보기)</span></p>
+      <div class="beans" tabindex="0" aria-label="원두 목록, 옆으로 넘겨 보기">
+        <article class="bean">
+          <div class="photo" role="img" aria-label="사진 자리">사진</div>
+          <h3>에티오피아 구지 우라가</h3>
+          <p>복숭아 향, 홍차 같은 끝맛</p>
+          <span class="price">200g 18,000원</span>
+        </article>
+        <article class="bean">
+          <div class="photo" role="img" aria-label="사진 자리">사진</div>
+          <h3>콜롬비아 우일라</h3>
+          <p>붉은 사과의 산미, 단 여운</p>
+          <span class="price">200g 16,000원</span>
+        </article>
+        <article class="bean">
+          <div class="photo" role="img" aria-label="사진 자리">사진</div>
+          <h3>과테말라 안티구아</h3>
+          <p>구운 견과류, 묵직한 단맛</p>
+          <span class="price">200g 16,000원</span>
+        </article>
+      </div>
+      <a class="more" href="#menu">전체 메뉴 보기</a>
+    </div>
+  </section>
+
+  <section id="seats">
+    <div class="wrap">
+      <h2 class="title">좌석 안내</h2>
+      <div class="seats-grid">
+      <div class="seatmap">
+        <svg viewBox="0 0 340 170" role="img" aria-label="좌석 배치도, 콘센트 자리는 표시">
+          <rect x="1" y="1" width="338" height="168" fill="#e9eeee" stroke="#16252b" stroke-width="1.5"/>
+          <text x="14" y="24" font-size="16" fill="#4a5b61" font-family="Noto Sans KR,sans-serif">창가</text>
+          <g stroke="#b8441f" stroke-width="3" fill="#fbfcfc">
+            <rect x="14" y="34" width="30" height="30"/><rect x="54" y="34" width="30" height="30"/>
+            <rect x="94" y="34" width="30" height="30"/><rect x="134" y="34" width="30" height="30"/>
+          </g>
+          <rect x="190" y="34" width="136" height="44" fill="#c9d5d6" stroke="#16252b"/>
+          <g fill="#fbfcfc" stroke="#16252b"><circle cx="204" cy="96" r="8"/><circle cx="234" cy="96" r="8"/><circle cx="264" cy="96" r="8"/><circle cx="294" cy="96" r="8"/><circle cx="318" cy="96" r="0"/></g>
+          <g fill="#fbfcfc" stroke="#16252b"><rect x="14" y="108" width="40" height="40"/><rect x="70" y="108" width="40" height="40"/></g>
+          <rect x="190" y="124" width="136" height="30" fill="#16252b"/>
+          <text x="258" y="145" font-size="16" fill="#fff" text-anchor="middle" font-family="Noto Sans KR,sans-serif">바 · 입구</text>
+          <g fill="none" stroke="#b8441f" stroke-width="3"><rect x="14" y="152" width="14" height="10"/></g>
+          <text x="34" y="162" font-size="16" fill="#16252b" font-family="Noto Sans KR,sans-serif">= 콘센트</text>
+        </svg>
+      </div>
+      <div>
+      <ul class="rows">
+        <li><span>콘센트 좌석</span><b>4석</b></li>
+        <li><span>큰 테이블</span><b>6석</b></li>
+        <li><span>소음 · 대화 분위기</span><b>조용한 편</b></li>
+        <li><span>와이파이</span><b>있음</b></li>
+      </ul>
+      <p class="note">노트북 작업은 콘센트 좌석에서 편하게 하세요. 붐비는 시간에는 3시간까지만 부탁드려요.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <h2 class="title">영업시간</h2>
+      <ul class="rows">
+        <li><span>평일</span><b>12:00 – 21:00</b></li>
+        <li><span>토요일</span><b>11:00 – 21:00</b></li>
+        <li><span>일요일</span><b>11:00 – 20:00</b></li>
+        <li><span>휴무일</span><b>매주 월요일</b></li>
+      </ul>
+      <p class="note">주문은 마감 30분 전까지예요. 공휴일 영업은 안내를 따로 올려요.</p>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2 class="title">오시는 길</h2>
+      <div class="photo map" role="img" aria-label="지도 자리">지도</div>
+      <ul class="info">
+        <li>서울 마포구 연남동 골목 안 건물 2층</li>
+        <li>가까운 역에서 걸어서 약 7분</li>
+        <li>1층은 다른 가게예요. 옆 계단으로 올라오세요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="logo">느린 오후</p>
+    <p><a href="#top">인스타그램</a><a href="tel:0200000000">전화번호</a></p>
+    <p>연남동 · 14석 · 매주 직접 볶는 원두</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <div class="in">
+    <a class="btn line" href="tel:0200000000">전화하기</a>
+    <a class="btn fill" href="#visit">길찾기</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'), dr=document.getElementById('drawer');
+  function set(o){dr.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');}
+  btn.addEventListener('click',function(){set(!dr.classList.contains('open'));});
+  dr.addEventListener('click',function(e){if(e.target.tagName==='A')set(false);});
+
+  // 영업 여부: 월 휴무, 평일 12-21, 토 11-21, 일 11-20
+  var d=new Date(), day=d.getDay(), h=d.getHours()+d.getMinutes()/60;
+  var t={0:[11,20],6:[11,21],1:null,2:[12,21],3:[12,21],4:[12,21],5:[12,21]}[day];
+  var s=document.getElementById('status'), m=document.getElementById('statusMain'), u=document.getElementById('statusSub');
+  if(!t){s.classList.add('closed');m.textContent='오늘은 쉬는 날';u.textContent='화요일 낮 12시에 문을 열어요';}
+  else if(h<t[0]){s.classList.add('closed');m.textContent='아직 준비 중';u.textContent='오늘 '+(t[0]>12?'오전 ':'오후 ')+(t[0]>12?t[0]-12:t[0])+'시에 문을 열어요';}
+  else if(h>=t[1]){s.classList.add('closed');m.textContent='오늘 영업 끝';u.textContent='다음 영업일에 만나요';}
+  else{u.textContent='오후 '+(t[1]-12)+'시에 문을 닫아요';}
+})();
+</script>
+</body>
+</html>

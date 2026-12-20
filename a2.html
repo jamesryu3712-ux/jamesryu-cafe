@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>느린 오후 — 연남동 2층 로스터리 카페</title>
+<meta name="description" content="연남동 골목 2층, 14석. 사장님이 매주 직접 볶는 핸드드립 싱글오리진 원두와 작업하기 좋은 자리.">
+<style>
+  :root{
+    --bg:#1b2420;
+    --bg2:#232e29;
+    --line:#374740;
+    --text:#e9efeb;
+    --muted:#a3b3ab;
+    --accent:#e8a33d;
+    --paper:#eef2f0;
+    --ink:#17201c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(27,36,32,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+  .logo,nav a{white-space:nowrap}
+  nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover,nav a:focus-visible{color:var(--accent)}
+
+  /* hero */
+  .hero{padding:96px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.18;letter-spacing:-.04em;font-weight:800}
+  .hero p.lead{margin-top:26px;font-size:19px;color:var(--muted);max-width:30em}
+  .facts{list-style:none;border-top:1px solid var(--line)}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .facts b{font-size:30px;line-height:1.2;font-weight:800;color:var(--accent);letter-spacing:-.03em}
+  .facts span{color:var(--muted);font-size:15px;align-self:center;text-align:right}
+  .btns{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:4px;text-decoration:none;font-weight:700;font-size:16px}
+  .btn.main{background:var(--accent);color:var(--ink)}
+  .btn.sub{border:1px solid var(--line);color:var(--text)}
+  .btn:hover{filter:brightness(1.1)}
+
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.3;font-weight:800;margin-bottom:12px}
+  .intro{color:var(--muted);max-width:34em;margin-bottom:44px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+  .about p+p{margin-top:18px}
+  .about p{color:#cdd9d3}
+
+  /* menu */
+  .beans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .bean{background:var(--paper);color:var(--ink);padding:26px 24px;border-radius:6px}
+  .bean small{display:block;color:#4d5f56;font-size:14px}
+  .bean h3{font-size:22px;letter-spacing:-.02em;margin:4px 0 10px}
+  .bean p{font-size:15px;color:#33423b;line-height:1.6}
+  .bean .price{margin-top:16px;font-weight:800;font-size:16px;border-top:1px solid #c5d0ca;padding-top:12px;display:flex;justify-content:space-between}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:48px}
+  .menu-grid h3{grid-column:1/-1;font-size:20px;margin-bottom:6px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row em{font-style:normal;color:var(--muted);font-size:14px;display:block}
+  .row .p{font-weight:700;white-space:nowrap}
+  .note{margin-top:18px;color:var(--muted);font-size:14px}
+
+  /* seats */
+  .seats{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .plan{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:22px}
+  .plan .window{border-bottom:3px solid var(--accent);padding-bottom:6px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+  .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+  .s{background:var(--line);border-radius:3px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text)}
+  .s.o{background:var(--accent);color:var(--ink);font-weight:700}
+  .tables{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .t2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#2c3a34;padding:6px;border-radius:4px}
+  .big{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#2c3a34;padding:6px;border-radius:4px}
+  .label{font-size:13px;color:var(--muted);margin:2px 0 6px}
+  .seatlist{list-style:none}
+  .seatlist li{padding:18px 0;border-bottom:1px solid var(--line)}
+  .seatlist li:first-child{padding-top:0}
+  .seatlist h3{font-size:19px;margin-bottom:4px}
+  .seatlist p{color:var(--muted);font-size:15px}
+
+  /* hours + map */
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-weight:400}
+  th{color:var(--muted);width:42%}
+  td{font-weight:700}
+  tr.off td{color:var(--accent)}
+  .way p{color:#cdd9d3;margin-bottom:14px}
+  .way ol{margin:0 0 18px 20px;color:#cdd9d3}
+  .way li{margin-bottom:8px}
+  .way strong{color:var(--accent)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  @media (max-width:820px){
+    .hero{padding:56px 0}
+    .hero .wrap,.about,.seats,.info{grid-template-columns:1fr;gap:36px}
+    .beans{grid-template-columns:1fr}
+    .menu-grid{grid-template-columns:1fr}
+    section{padding:60px 0}
+    nav a{margin-left:12px;font-size:14px}
+    nav a.hide{display:none}
+    .wrap{padding:0 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">느린 오후</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about" class="hide">소개</a>
+      <a href="#menu">메뉴와 원두</a>
+      <a href="#seats">좌석</a>
+      <a href="#hours">영업시간</a>
+      <a href="#way">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>연남동 골목 2층,<br>이번 주에 볶은 원두로<br>내린 한 잔.</h1>
+        <p class="lead">14석뿐인 작은 카페예요. 사장님이 매주 직접 원두를 볶고, 그 원두로 핸드드립을 내립니다. 노트북 펴고 오래 앉아 있기 좋은 자리도 준비해 뒀어요.</p>
+        <div class="btns">
+          <a class="btn main" href="#menu">이번 주 원두 보기</a>
+          <a class="btn sub" href="#way">오시는 길</a>
+        </div>
+      </div>
+      <ul class="facts" aria-label="한눈에 보기">
+        <li><b>14석</b><span>2층 단층, 작은 공간</span></li>
+        <li><b>매주</b><span>사장님이 직접 로스팅</span></li>
+        <li><b>콘센트</b><span>모든 창가 자리에 설치</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>천천히 머물다 가는 곳</h2>
+      </div>
+      <div>
+        <p>느린 오후는 연남동 골목 안쪽, 계단을 올라야 나오는 2층에 있습니다. 간판이 크지 않아서 처음엔 지나치기 쉬워요. 대신 문을 열면 로스팅한 원두 향이 먼저 맞아 줍니다.</p>
+        <p>사장님은 매주 한 번 직접 원두를 볶습니다. 많이 볶지 않고, 일주일 안에 다 쓸 만큼만요. 그래서 늘 갓 볶은 원두로 커피를 내릴 수 있어요.</p>
+        <p>작업하러 오시는 분들이 많아서 자리를 그렇게 꾸몄습니다. 와이파이는 빠르게, 음악은 대화가 필요 없을 만큼만 낮게 틀어 둬요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>메뉴와 원두</h2>
+      <p class="intro">대표 메뉴는 핸드드립 싱글오리진입니다. 이번 주에 볶은 원두 세 가지 중에서 고르면 바로 내려 드려요.</p>
+
+      <div class="beans">
+        <article class="bean">
+          <small>에티오피아 · 내추럴</small>
+          <h3>예가체프 코체레</h3>
+          <p>블루베리 같은 단맛과 꽃향기. 산미가 부드러워 처음 마시는 분께도 좋아요.</p>
+          <div class="price"><span>핸드드립</span><span>6,500원</span></div>
+        </article>
+        <article class="bean">
+          <small>콜롬비아 · 워시드</small>
+          <h3>우일라 수프리모</h3>
+          <p>캐러멜과 견과류의 균형 잡힌 맛. 오래 두고 마셔도 질리지 않아요.</p>
+          <div class="price"><span>핸드드립</span><span>6,000원</span></div>
+        </article>
+        <article class="bean">
+          <small>케냐 · 워시드</small>
+          <h3>키리냐가 AA</h3>
+          <p>자몽과 블랙커런트의 또렷한 산미. 식으면서 단맛이 올라옵니다.</p>
+          <div class="price"><span>핸드드립</span><span>7,000원</span></div>
+        </article>
+      </div>
+      <p class="note">원두는 매주 바뀔 수 있어요. 200g 포장 판매도 합니다 (원두 가격은 매장에서 안내).</p>
+
+      <div class="menu-grid">
+        <h3>그 밖의 메뉴</h3>
+        <div>
+          <div class="row"><div>아메리카노<em>이번 주 블렌드 원두</em></div><span class="p">4,500원</span></div>
+          <div class="row"><div>카페라떼<em>우유 또는 귀리음료</em></div><span class="p">5,500원</span></div>
+          <div class="row"><div>콜드브루<em>12시간 저온 추출</em></div><span class="p">5,500원</span></div>
+        </div>
+        <div>
+          <div class="row"><div>유자차<em>직접 만든 청</em></div><span class="p">6,000원</span></div>
+          <div class="row"><div>스콘<em>플레인 / 얼그레이, 당일 제작</em></div><span class="p">4,000원</span></div>
+          <div class="row"><div>치즈 케이크<em>한 조각</em></div><span class="p">6,500원</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seats">
+    <div class="wrap seats">
+      <div>
+        <h2>좌석 안내</h2>
+        <p class="intro">총 14석. 자리는 예약 없이 먼저 오신 순서대로 앉으세요.</p>
+        <div class="plan" role="img" aria-label="좌석 배치도: 창가 바 4석, 2인 테이블 3개, 4인 큰 테이블 1개">
+          <div class="window">창가</div>
+          <div class="label">창가 바 4석 (콘센트)</div>
+          <div class="bar"><div class="s o">1</div><div class="s o">2</div><div class="s o">3</div><div class="s o">4</div></div>
+          <div class="label">2인 테이블 3개</div>
+          <div class="tables">
+            <div class="t2"><div class="s">5</div><div class="s">6</div></div>
+            <div class="t2"><div class="s">7</div><div class="s">8</div></div>
+            <div class="t2"><div class="s">9</div><div class="s">10</div></div>
+          </div>
+          <div class="label">4인 큰 테이블 1개</div>
+          <div class="big"><div class="s">11</div><div class="s">12</div><div class="s">13</div><div class="s">14</div></div>
+        </div>
+      </div>
+      <ul class="seatlist">
+        <li><h3>창가 바 · 4석</h3><p>혼자 작업하기 가장 좋은 자리. 좌석마다 콘센트가 있고, 노트북을 놓아도 팔이 편한 높이예요.</p></li>
+        <li><h3>2인 테이블 · 6석</h3><p>둘이 와서 이야기하거나, 혼자 넓게 쓰기에도 좋아요. 벽쪽 테이블은 콘센트가 가깝습니다.</p></li>
+        <li><h3>4인 큰 테이블 · 4석</h3><p>자료를 펼쳐 놓고 일하는 분, 소규모 모임에 맞아요. 통화는 계단 쪽에서 부탁드려요.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap info">
+      <div>
+        <h2>영업시간</h2>
+        <table>
+          <tr><th>월 – 금</th><td>11:00 – 21:00</td></tr>
+          <tr><th>토 · 일</th><td>12:00 – 21:00</td></tr>
+          <tr class="off"><th>휴무</th><td>매주 화요일</td></tr>
+          <tr><th>주문 마감</th><td>폐점 30분 전</td></tr>
+        </table>
+        <p class="note">로스팅하는 날은 오전에 향이 많이 날 수 있어요. 공휴일 영업은 안내를 확인해 주세요.</p>
+      </div>
+      <div class="way" id="way">
+        <h2>오시는 길</h2>
+        <p>서울 마포구 연남동, 골목 안 건물 2층 (정확한 도로명 주소는 여기에 입력)</p>
+        <ol>
+          <li><strong>지하철</strong> 홍대입구역 3번 출구에서 걸어서 약 10분</li>
+          <li>경의선숲길 쪽 골목으로 들어와 두 번째 갈림길에서 좌회전</li>
+          <li>1층 입구 옆 작은 입간판을 따라 <strong>계단으로 2층</strong>까지 올라오세요</li>
+        </ol>
+        <p class="note">엘리베이터가 없는 건물입니다. 주차는 어렵고, 가까운 공영주차장을 이용해 주세요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>느린 오후 · 연남동 골목 2층</span>
+    <span>문의: 인스타그램 DM 또는 매장 전화 (번호 입력)</span>
+  </div>
+</footer>
+
+</body>
+</html>

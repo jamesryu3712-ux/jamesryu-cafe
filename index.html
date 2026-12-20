@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>느린 오후 · 연남동 핸드드립 카페</title>
+<meta name="description" content="연남동 골목 2층, 14석짜리 핸드드립 카페 느린 오후. 이번 주 원두와 영업시간, 콘센트 좌석 안내.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EDE1; --ink:#2A1F1A; --brown:#5C3D2E; --green:#6E8B5B;
+  --paper:#F4F6EC; --line:#CBD3BC; --on-brown:#F6F2E6;
+  --serif:"Gowun Batang","Batang",serif;
+  --sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1080px;margin:0 auto;padding:14px 20px 6px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--brown);text-decoration:none}
+
+/* 전화·길찾기: 모바일에서는 아래 고정 */
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(233,237,225,.96);border-top:1px solid var(--line)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 20px;border-radius:12px;border:2px solid var(--brown);font-weight:700;font-size:1rem;text-decoration:none}
+.btn.fill{background:var(--brown);color:var(--on-brown)}
+.btn.line{color:var(--brown);background:transparent}
+
+.page{max-width:1080px;margin:0 auto;padding:0 20px 24px}
+
+/* 영업 상태 */
+.status{display:flex;align-items:center;gap:10px;margin-top:6px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--brown)}
+.status.open .dot{background:var(--green);box-shadow:0 0 0 4px rgba(110,139,91,.25)}
+.status b{font-size:1.05rem}
+.status-sub{color:var(--brown);margin-top:2px}
+
+h1{font-family:var(--serif);font-weight:700;font-size:1.75rem;line-height:1.4;color:var(--brown);margin:14px 0 6px}
+h2{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--brown);margin-bottom:10px}
+.lead{max-width:34em}
+
+.scene{display:block;width:100%;height:auto;margin-top:14px;border-radius:16px;background:#F1EBCF}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.now{margin-top:14px;display:grid;gap:10px}
+.bean-name{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--ink)}
+.bean-label{font-weight:700;color:var(--green);font-size:1rem;margin-bottom:2px}
+.bean-note{color:var(--brown)}
+.bean-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.bean-row b{font-family:var(--serif);font-size:1.5rem}
+.seat{display:flex;align-items:center;gap:14px}
+.seat .big{font-family:var(--serif);font-weight:700;font-size:2.4rem;line-height:1;color:var(--brown)}
+.seat p+p{color:var(--brown)}
+
+section{margin-top:28px}
+.menu{list-style:none;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.menu li:last-child{border:0}
+.menu .sig{font-weight:700;margin-left:6px;color:var(--green)}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 0;border-bottom:1px solid var(--line)}
+tr:last-child td{border:0}
+td:last-child{text-align:right}
+tr.today td{font-weight:700;color:var(--brown)}
+dl{display:grid;grid-template-columns:4.5em 1fr;gap:8px 10px}
+dt{color:var(--brown);font-weight:700}
+.story p+p{margin-top:8px}
+footer{max-width:1080px;margin:0 auto;padding:8px 20px 28px;color:var(--brown);font-size:.9rem}
+
+/* 넓은 화면 */
+@media (min-width:1000px){
+  body{padding-bottom:0}
+  .top{padding-top:22px;padding-bottom:14px}
+  .actions{position:static;display:flex;gap:10px;padding:0;background:none;border:0}
+  .btn{min-height:44px;padding:0 22px}
+  .page{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start;padding-top:12px}
+  .left{position:sticky;top:20px}
+  .right section:first-child{margin-top:0}
+  h1{font-size:2.3rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">느린 오후</a>
+  <nav class="actions" aria-label="전화와 길찾기">
+    <a class="btn fill" href="tel:020000000">전화하기</a>
+    <a class="btn line" href="https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD%203%EB%B2%88%20%EC%B6%9C%EA%B5%AC" target="_blank" rel="noopener">길찾기</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="left">
+    <div id="status" class="status" role="status" aria-live="polite"><span class="dot"></span><b id="status-text">영업 정보 확인 중</b></div>
+    <p id="status-sub" class="status-sub">화~일 11:00–21:00 · 월 쉼</p>
+
+    <h1>오후 햇살이 천천히 드는 연남동 2층</h1>
+    <p class="lead">14석짜리 작은 카페예요. 커피는 모두 핸드드립으로 한 잔씩 내립니다.</p>
+
+    <svg class="scene" viewBox="0 0 360 170" role="img" aria-label="햇살이 드는 창가의 드립 주전자와 커피잔, 화분">
+      <!-- 벽 -->
+      <rect width="360" height="170" fill="#F1EBCF"/>
+      <!-- 햇살 -->
+      <polygon points="146,28 330,128 330,170 146,112" fill="#F8E7A6" opacity=".55"/>
+      <polygon points="146,60 330,150 330,170 146,140" fill="#F8E7A6" opacity=".4"/>
+      <!-- 창문 -->
+      <rect x="18" y="12" width="128" height="132" rx="6" fill="#5C3D2E"/>
+      <rect x="25" y="19" width="114" height="118" rx="3" fill="#FBF1C8"/>
+      <rect x="79" y="19" width="6" height="118" fill="#5C3D2E"/>
+      <rect x="25" y="74" width="114" height="6" fill="#5C3D2E"/>
+      <circle cx="52" cy="46" r="13" fill="#FFF8DC"/>
+      <!-- 창턱 + 화분 -->
+      <rect x="10" y="142" width="144" height="8" rx="2" fill="#5C3D2E"/>
+      <path d="M96 142 l4 -20 h26 l4 20 z" fill="#8A5A3F"/>
+      <path d="M113 122 C100 108 98 94 106 84 C116 92 118 108 113 122 z" fill="#6E8B5B"/>
+      <path d="M113 122 C118 104 128 96 138 98 C136 112 126 120 113 122 z" fill="#58744A"/>
+      <path d="M113 122 C108 106 112 92 120 82 C126 94 124 110 113 122 z" fill="#7FA06B"/>
+      <!-- 테이블 -->
+      <rect x="0" y="146" width="360" height="24" fill="#5C3D2E"/>
+      <rect x="0" y="146" width="360" height="3" fill="#7A5440"/>
+      <!-- 드립 주전자 -->
+      <g>
+        <path d="M178 146 v-6 q0 -8 8 -8 h46 q8 0 8 8 v6 z" fill="#2A1F1A" opacity="0"/>
+        <path d="M182 144 q-4 -34 8 -44 h44 q12 10 8 44 z" fill="#E9EDE1" stroke="#5C3D2E" stroke-width="3"/>
+        <path d="M190 100 q32 -10 44 0" fill="none" stroke="#5C3D2E" stroke-width="3"/>
+        <rect x="204" y="92" width="16" height="8" rx="3" fill="#5C3D2E"/>
+        <path d="M242 126 q26 4 24 -30 q-1 -14 -10 -16" fill="none" stroke="#5C3D2E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M184 118 q-14 -2 -22 -22 q-3 -8 -10 -6" fill="none" stroke="#5C3D2E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M193 112 q4 14 2 28" stroke="#fff" stroke-width="3" opacity=".7" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- 컵과 받침 -->
+      <g>
+        <ellipse cx="302" cy="146" rx="34" ry="5" fill="#E9EDE1" stroke="#5C3D2E" stroke-width="2"/>
+        <path d="M282 114 h40 q0 28 -10 30 h-20 q-10 -2 -10 -30 z" fill="#F4F6EC" stroke="#5C3D2E" stroke-width="3"/>
+        <ellipse cx="302" cy="115" rx="19" ry="4" fill="#5C3D2E"/>
+        <path d="M322 120 q14 0 10 12 q-3 6 -12 6" fill="none" stroke="#5C3D2E" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M294 104 q-6 -8 0 -14 q6 -6 0 -14" fill="none" stroke="#6E8B5B" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+        <path d="M308 104 q-6 -8 0 -14 q6 -6 0 -14" fill="none" stroke="#6E8B5B" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <!-- 원두 -->
+      <g fill="#5C3D2E">
+        <ellipse cx="162" cy="152" rx="7" ry="4.5" transform="rotate(-20 162 152)"/>
+        <ellipse cx="172" cy="159" rx="7" ry="4.5" transform="rotate(25 172 159)"/>
+        <ellipse cx="154" cy="161" rx="7" ry="4.5" transform="rotate(10 154 161)"/>
+        <ellipse cx="270" cy="160" rx="7" ry="4.5" transform="rotate(-15 270 160)"/>
+        <ellipse cx="258" cy="154" rx="7" ry="4.5" transform="rotate(30 258 154)"/>
+      </g>
+      <g stroke="#2A1F1A" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <path d="M157 152 q5 -2 10 0" transform="rotate(-20 162 152)"/>
+        <path d="M167 159 q5 -2 10 0" transform="rotate(25 172 159)"/>
+        <path d="M149 161 q5 -2 10 0" transform="rotate(10 154 161)"/>
+        <path d="M265 160 q5 -2 10 0" transform="rotate(-15 270 160)"/>
+        <path d="M253 154 q5 -2 10 0" transform="rotate(30 258 154)"/>
+      </g>
+    </svg>
+
+    <div class="now">
+      <div class="panel">
+        <p class="bean-label">이번 주 원두</p>
+        <p class="bean-name">에티오피아 예가체프</p>
+        <p class="bean-note">꽃향, 산뜻한 산미 · 원두는 매주 바뀝니다</p>
+        <div class="bean-row"><span>핸드드립 한 잔</span><b>6,000원</b></div>
+      </div>
+      <div class="panel seat">
+        <span class="big">6석</span>
+        <div>
+          <p><b>콘센트 좌석</b> (전체 14석)</p>
+          <p>주말에는 노트북 이용 2시간까지</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <section>
+      <h2>메뉴</h2>
+      <div class="panel">
+        <ul class="menu">
+          <li><span>이번 주 핸드드립<span class="sig">대표 메뉴</span></span><b>6,000원</b></li>
+          <li><span>아메리카노</span><b>4,500원</b></li>
+          <li><span>카페라떼</span><b>5,000원</b></li>
+          <li><span>바스크 치즈케이크</span><b>6,500원</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>영업시간</h2>
+      <div class="panel">
+        <table id="hours">
+          <tr data-d="2"><td>화</td><td>11:00 – 21:00</td></tr>
+          <tr data-d="3"><td>수</td><td>11:00 – 21:00</td></tr>
+          <tr data-d="4"><td>목</td><td>11:00 – 21:00</td></tr>
+          <tr data-d="5"><td>금</td><td>11:00 – 21:00</td></tr>
+          <tr data-d="6"><td>토</td><td>11:00 – 21:00</td></tr>
+          <tr data-d="0"><td>일</td><td>11:00 – 21:00</td></tr>
+          <tr data-d="1"><td>월</td><td>쉼</td></tr>
+        </table>
+        <p style="margin-top:8px;color:var(--brown)">마지막 주문 20:30</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>오시는 길</h2>
+      <div class="panel">
+        <dl>
+          <dt>위치</dt><dd>서울 마포구 연남동, 건물 2층</dd>
+          <dt>지하철</dt><dd>2호선 홍대입구역 3번 출구에서 걸어서 8분</dd>
+          <dt>전화</dt><dd><a href="tel:020000000">02-000-0000</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="story">
+      <h2>느린 오후 이야기</h2>
+      <div class="panel">
+        <p>사장님이 매주 월요일 가게 문을 닫고, 그 주에 쓸 원두를 직접 볶습니다.</p>
+        <p>혼자 운영하는 작은 가게라서 커피 한 잔도 서두르지 않고 내려요.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>느린 오후 · 연습용 페이지 (전화번호와 주소는 예시입니다)</footer>
+
+<script>
+(function(){
+  var OPEN=11*60, LAST=20*60+30, CLOSE=21*60;
+  var kst=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+  var d=kst.getDay(), m=kst.getHours()*60+kst.getMinutes();
+  var el=document.getElementById('status'), t=document.getElementById('status-text'), s=document.getElementById('status-sub');
+  var cls,txt,sub;
+  if(d===1){cls='closed';txt='오늘은 쉬는 날';sub='월요일은 원두를 볶는 날이에요. 내일 11:00에 열어요.';}
+  else if(m<OPEN){cls='closed';txt='영업 전';sub='오늘 11:00에 열어요.';}
+  else if(m<LAST){cls='open';txt='지금 영업 중';sub='오늘 21:00까지 · 마지막 주문 20:30';}
+  else if(m<CLOSE){cls='open';txt='영업 중 · 주문 마감';sub='마지막 주문(20:30)이 끝났어요. 21:00에 닫아요.';}
+  else{cls='closed';txt='영업 종료';sub=(d===0?'내일은 쉬는 날이에요. 화요일 11:00에 열어요.':'내일 11:00에 열어요.');}
+  el.className='status '+cls; t.textContent=txt; s.textContent=sub;
+  var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.className='today';
+})();
+</script>
+</body>
+</html>
