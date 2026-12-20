@@ -88,6 +88,17 @@ h1{font-size:2.5rem;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
 }
 .plug b{font:700 1.5rem/1.4 var(--serif);white-space:nowrap}
 
+.pick{
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;margin-top:12px;padding:0 22px;
+  border:2px solid var(--sage);border-radius:6px;background:transparent;color:var(--sage);
+  font:700 1rem/1.4 var(--sans);cursor:pointer;
+}
+.pick:hover{background:var(--sage);color:var(--bean)}
+.pick:focus-visible{outline-color:var(--sage)}
+.pick-out{margin-top:10px;min-height:1.7em}
+.pick-out b{font:700 1.25rem/1.5 var(--serif)}
+
 /* ---- 아래 내용 ---- */
 .grid{padding-top:48px;padding-bottom:56px;display:grid;gap:52px}
 .grid h2{font-size:1.625rem;line-height:1.4;margin-bottom:14px}
@@ -295,6 +306,8 @@ footer{padding:24px 0 28px}
       <div>
         <h2><small>이번 주 원두</small>에티오피아 예가체프</h2>
         <div class="cup"><span>꽃향, 산뜻한 산미</span><span>핸드드립 <b>6,000원</b></span></div>
+        <button type="button" class="pick" id="pick">오늘 뭐 마시지?</button>
+        <p class="pick-out" id="pick-out" aria-live="polite"></p>
       </div>
       <div class="plug">
         <span>콘센트 좌석</span>
@@ -392,6 +405,19 @@ function showStatus(){
 }
 showStatus();
 setInterval(showStatus, 30000);
+var MENU = [
+  ['이번 주 핸드드립', '6,000원'],
+  ['아메리카노', '4,500원'],
+  ['카페라떼', '5,000원'],
+  ['바스크 치즈케이크', '6,500원']
+];
+var lastPick = -1;
+document.getElementById('pick').addEventListener('click', function(){
+  var i;
+  do { i = Math.floor(Math.random() * MENU.length); } while (i === lastPick);
+  lastPick = i;
+  document.getElementById('pick-out').innerHTML = '<b>' + MENU[i][0] + '</b> ' + MENU[i][1];
+});
 </script>
 </body>
 </html>
